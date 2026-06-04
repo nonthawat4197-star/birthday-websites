@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+<title>Happy Birthday 💖</title>
+
+<style>
+
+/* =========================
+   ตั้งค่าหลัก
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+
+  overflow:hidden;
+
+  background:
+  linear-gradient(
+    135deg,
+    #89CFF0,
+    #F8C8DC
+  );
+
+  background-size:400% 400%;
+
+  animation:bgMove 12s ease infinite;
+
+}
+
+/* =========================
+   กล่องขาวใหญ่
+========================= */
+
+.big-card{
+
+  background:rgba(255,255,255,0.25);
+
+  backdrop-filter:blur(15px);
+
+  padding:40px;
+
+  border-radius:35px;
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,0.15);
+
+  border:2px solid rgba(255,255,255,0.4);
+
+  max-width:900px;
+
+  width:90%;
+
+}
+
+/* =========================
+   หน้าใส่รหัส
+========================= */
+
+#lockScreen{
+
+  width:100%;
+  height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+
+  color:#444;
+
+  text-align:center;
+
+  padding:20px;
+
+}
+
+#lockScreen h1{
+
+  font-size:50px;
+
+  margin-bottom:20px;
+
+  color:#ff4f81;
+
+}
+
+#lockScreen p{
+
+  font-size:22px;
+
+  margin-bottom:20px;
+
+}
+
+/* =========================
+   ช่องใส่รหัส
+========================= */
+
+#password{
+
+  padding:15px;
+
+  width:240px;
+
+  border:none;
+
+  border-radius:20px;
+
+  text-align:center;
+
+  font-size:22px;
+
+  outline:none;
+
+  background:white;
+
+  box-shadow:
+  0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+/* =========================
+   ปุ่ม
+========================= */
+
+button{
+
+  margin-top:20px;
+
+  padding:14px 35px;
+
+  border:none;
+
+  border-radius:40px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #ffffff,
+    #ffe4ef
+  );
+
+  color:#ff4f81;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.3s;
+
+  box-shadow:
+  0 8px 20px rgba(0,0,0,0.15);
+
+}
+
+button:hover{
+
+  transform:
+  scale(1.08)
+  translateY(-3px);
+
+}
+
+/* =========================
+   เว็บหลัก
+========================= */
+
+#mainContent{
+
+  display:none;
+
+  overflow-y:auto;
+
+  height:100vh;
+
+  scroll-behavior:smooth;
+
+}
+
+/* =========================
+   ทุกหน้า
+========================= */
+
+section{
+
+  width:100%;
+  height:100vh;
+
+  display:flex;
+
+  justify-content:center;
+  align-items:center;
+
+  flex-direction:column;
+
+  text-align:center;
+
+  padding:20px;
+
+  color:#444;
+
+}
+
+/* =========================
+   หน้าแรก
+========================= */
+
+.page1 h1{
+
+  font-size:60px;
+
+  margin-bottom:20px;
+
+  color:#ff4f81;
+
+}
+
+.page1 p{
+
+  font-size:24px;
+
+  line-height:1.8;
+
+}
+
+audio{
+
+  margin-top:25px;
+
+}
+
+/* =========================
+   หน้ารูป
+========================= */
+
+.page2 h1{
+
+  font-size:50px;
+
+  margin-bottom:30px;
+
+  color:#ff4f81;
+
+}
+
+/* =========================
+   สไลด์รูป
+========================= */
+
+.slider{
+
+  position:relative;
+
+  width:90%;
+  max-width:520px;
+
+  height:520px;
+
+  overflow:hidden;
+
+  border-radius:35px;
+
+  margin:auto;
+
+  background:white;
+
+  box-shadow:
+  0 15px 35px rgba(0,0,0,0.2);
+
+  border:4px solid rgba(255,255,255,0.4);
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+/* รูป */
+
+.slide{
+
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+
+  padding:10px;
+
+  opacity:0;
+
+  transition:0.6s;
+
+}
+
+/* รูปที่แสดง */
+
+.slide.active{
+
+  opacity:1;
+
+  transform:scale(1.02);
+
+}
+
+/* =========================
+   ปุ่มเลื่อนรูป
+========================= */
+
+.prev,
+.nextBtn{
+
+  position:absolute;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:60px;
+  height:60px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:rgba(255,255,255,0.8);
+
+  font-size:30px;
+
+  color:#ff4f81;
+
+  cursor:pointer;
+
+}
+
+.prev{
+
+  left:15px;
+
+}
+
+.nextBtn{
+
+  right:15px;
+
+}
+
+/* =========================
+   หน้าสุดท้าย
+========================= */
+
+.message{
+
+  font-size:24px;
+
+  line-height:2.2;
+
+}
+
+.message h1{
+
+  color:#ff4f81;
+
+  margin-bottom:20px;
+
+}
+
+/* =========================
+   หัวใจลอย
+========================= */
+
+.heart{
+
+  position:fixed;
+
+  font-size:20px;
+
+  animation:float 5s linear infinite;
+
+  pointer-events:none;
+
+}
+
+/* =========================
+   ดาววิบวับ
+========================= */
+
+.star{
+
+  position:fixed;
+
+  width:6px;
+  height:6px;
+
+  background:white;
+
+  border-radius:50%;
+
+  animation:twinkle 2s infinite;
+
+  opacity:0.8;
+
+}
+
+/* =========================
+   Animation
+========================= */
+
+@keyframes float{
+
+  0%{
+
+    transform:
+    translateY(100vh)
+    scale(0.5);
+
+    opacity:1;
+
+  }
+
+  100%{
+
+    transform:
+    translateY(-10vh)
+    scale(1.2);
+
+    opacity:0;
+
+  }
+
+}
+
+@keyframes twinkle{
+
+  0%{
+    opacity:0.2;
+    transform:scale(1);
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1.8);
+  }
+
+  100%{
+    opacity:0.2;
+    transform:scale(1);
+  }
+
+}
+
+@keyframes bgMove{
+
+  0%{
+    background-position:0% 50%;
+  }
+
+  50%{
+    background-position:100% 50%;
+  }
+
+  100%{
+    background-position:0% 50%;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- หน้าใส่รหัส -->
+
+<div id="lockScreen">
+
+  <div class="big-card">
+
+```
+<h1>🔐 รหัสยากมากบอกเลย</h1>
+
+<p>ใบ้ให้ว่าเป็นตัวเลขที่เกี่ยวกับเธอ 💖</p>
+
+<input
+  type="password"
+  id="password"
+  maxlength="6"
+  placeholder="******"
+>
+
+<br>
+
+<button onclick="checkPassword()">
+  มั่นใจแล้วกดได้เลย
+</button>
+```
+
+  </div>
+
+</div>
+
+<!-- เว็บหลัก -->
+
+<div id="mainContent">
+
+  <!-- หน้าแรก -->
+
+  <section class="page1">
+
+```
+<div class="big-card">
+
+  <h1>Happy Birthday to Naphat 🎂</h1>
+
+  <p>
+
+    “สุขสันต์วันเกิดนะคนเก่ง” 💖<br><br>
+
+    ขอให้ปีนี้เต็มไปด้วยความสุข
+    รอยยิ้ม และเรื่องดี ๆ 🌈<br><br>
+
+    ขอบคุณที่อยู่ข้างกันเสมอนะ ❤️
+
+  </p>
+
+  <audio controls autoplay loop>
+
+    <source
+      src="music.mp3"
+      type="audio/mp3"
+    >
+
+  </audio>
+
+  <br>
+
+  <button onclick="nextPage(1)">
+    ดูความทรงจำหน่อยสิ 📸
+  </button>
+
+</div>
+```
+
+  </section>
+
+  <!-- หน้ารูป -->
+
+  <section class="page2">
+
+```
+<div class="big-card">
+
+  <h1>รูปความทรงจำ 💕</h1>
+
+  <div class="slider">
+
+    <img src="img1.jpg" class="slide active">
+    <img src="img2.jpg" class="slide">
+    <img src="img3.jpg" class="slide">
+    <img src="img4.jpg" class="slide">
+    <img src="img5.jpg" class="slide">
+    <img src="img6.jpg" class="slide">
+    <img src="img7.jpg" class="slide">
+    <img src="img8.jpg" class="slide">
+    <img src="img9.jpg" class="slide">
+    <img src="img10.jpg" class="slide">
+    <img src="img11.jpg" class="slide">
+    <img src="img12.jpg" class="slide">
+    <img src="img13.jpg" class="slide">
+    <img src="img14.jpg" class="slide">
+    <img src="img15.jpg" class="slide">
+    <img src="img16.jpg" class="slide">
+    <img src="img17.jpg" class="slide">
+    <img src="img18.jpg" class="slide">
+    <img src="img19.jpg" class="slide">
+    <img src="img20.jpg" class="slide">
+    <img src="img21.jpg" class="slide">
+
+    <button
+      class="prev"
+      onclick="changeSlide(-1)"
+    >
+      ❮
+    </button>
+
+    <button
+      class="nextBtn"
+      onclick="changeSlide(1)"
+    >
+      ❯
+    </button>
+
+  </div>
+
+  <button onclick="nextPage(2)">
+    กดถัดไปเพื่อรับพร 💌
+  </button>
+
+</div>
+```
+
+  </section>
+
+  <!-- หน้าสุดท้าย -->
+
+  <section class="page3">
+
+```
+<div class="big-card message">
+
+  <h1>ถึงไอ้อ้วง 💖</h1>
+
+  ปีนี้อายุ 22 ปีแล้ว
+  ขอให้วันเกิดปีนี้เป็นปีที่ดีที่สุดสำหรับเธอ ✨<br><br>
+
+  เต็มไปด้วยความสุข
+  ความสำเร็จ และสิ่งดี ๆ ในทุกวัน 💕<br><br>
+
+  มีแต่ความโชคดี ❤️<br><br>
+
+  และก้าวไปสู่ความฝันที่ตั้งใจไว้
+  ทุกสิ่งที่เธอตั้งใจจะประสบความสำเร็จเสมอ 🎂<br><br>
+
+  สุขสันต์วันเกิดอีกครั้งนะ 💖
+
+</div>
+```
+
+  </section>
+
+</div>
+
+<script>
+
+/* =========================
+   รหัสผ่าน
+========================= */
+
+const secretCode = "140647";
+
+/* =========================
+   เช็ครหัส
+========================= */
+
+function checkPassword(){
+
+  const password =
+    document.getElementById("password").value;
+
+  if(password === secretCode){
+
+    document.getElementById("lockScreen").style.display = "none";
+
+    document.getElementById("mainContent").style.display = "block";
+
+    document.body.style.overflow = "auto";
+
+  }else{
+
+    alert("ใบ้ให้คือวันสำคัญของเธอ 💔");
+
+  }
+
+}
+
+/* =========================
+   เลื่อนหน้า
+========================= */
+
+function nextPage(page){
+
+  const sections =
+    document.querySelectorAll("section");
+
+  sections[page].scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+/* =========================
+   สไลด์รูป
+========================= */
+
+let currentSlide = 0;
+
+const slides =
+  document.querySelectorAll(".slide");
+
+function showSlide(index){
+
+  slides.forEach(slide => {
+
+    slide.classList.remove("active");
+
+  });
+
+  slides[index].classList.add("active");
+
+}
+
+function changeSlide(direction){
+
+  currentSlide += direction;
+
+  if(currentSlide >= slides.length){
+
+    currentSlide = 0;
+
+  }
+
+  if(currentSlide < 0){
+
+    currentSlide = slides.length - 1;
+
+  }
+
+  showSlide(currentSlide);
+
+}
+
+/* =========================
+   หัวใจลอย
+========================= */
+
+setInterval(createHeart,500);
+
+function createHeart(){
+
+  const heart =
+    document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.innerHTML = "💖";
+
+  heart.style.left =
+    Math.random()*100 + "vw";
+
+  heart.style.fontSize =
+    Math.random()*20 + 20 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+
+    heart.remove();
+
+  },5000);
+
+}
+
+/* =========================
+   ดาววิบวับ
+========================= */
+
+for(let i=0;i<40;i++){
+
+  createStar();
+
+}
+
+function createStar(){
+
+  const star =
+    document.createElement("div");
+
+  star.classList.add("star");
+
+  star.style.left =
+    Math.random()*100 + "vw";
+
+  star.style.top =
+    Math.random()*100 + "vh";
+
+  star.style.animationDelay =
+    Math.random()*2 + "s";
+
+  document.body.appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
+
+    
+   
